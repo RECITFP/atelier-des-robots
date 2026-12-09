@@ -26,3 +26,10 @@
 #projects-dialog{width:min(950px,94vw);max-width:950px}#project-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0}#project-list article{border:1px solid #78959e;padding:14px;border-radius:14px}#project-list img{height:90px;width:100%;object-fit:contain}#project-list button{margin:4px;padding:8px;font-size:.85rem}.project-heading button{margin-left:12px}
 
 .level-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}.level-controls span{font-size:.85rem}.challenge-list [data-listen]{margin:6px 0}
+/* Larger touch targets and a stable icon/text grid in the category sidebar. */
+.blocklyToolbox{min-width:190px}
+.blocklyToolbox .blocklyToolboxCategory{min-height:54px;padding:10px 16px 10px 10px!important;margin-bottom:4px}
+.blocklyToolbox .blocklyTreeRowContentContainer{width:100%}
+.blocklyToolbox .blocklyToolboxCategoryIcon{display:none!important}
+.blocklyToolbox .blocklyToolboxCategoryLabel{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:center;font-size:19px!important;line-height:28px;font-weight:600;white-space:nowrap}
+@media(max-width:600px){.blocklyToolbox{min-width:155px}.blocklyToolbox .blocklyToolboxCategory{padding-right:10px!important}.blocklyToolbox .blocklyToolboxCategoryLabel{font-size:17px!important;grid-template-columns:22px 1fr;gap:7px}}

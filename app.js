@@ -22,7 +22,9 @@ function updateLevel(){
  $('level-label').textContent=beginner?'Débutant · 7 blocs pour commencer':'Tous les blocs';
  $('more-blocks').textContent=beginner?'＋ Plus de blocs':'− Mode débutant';
  $('more-blocks').setAttribute('aria-expanded',String(!beginner));
- workspace?.updateToolbox(toolbox());if(workspace)Blockly.svgResize(workspace);
+ workspace?.updateToolbox(toolbox());
+ document.querySelectorAll('.blocklyToolboxCategoryLabel').forEach(label=>{const text=label.textContent,split=text.indexOf(' ');if(split<0)return;const icon=document.createElement('span'),name=document.createElement('span');icon.textContent=text.slice(0,split);icon.setAttribute('aria-hidden','true');name.textContent=text.slice(split+1);label.replaceChildren(icon,name);});
+ if(workspace)Blockly.svgResize(workspace);
 }
 
 function save(){if(loading||!workspace||storageBroken)return;try{const doc={version:1,family,model:$('model').value,state:Blockly.serialization.workspaces.save(workspace)};if(projectBook){const item=currentProject();if(item){item.doc=doc;item.updated=new Date().toISOString();RobotProjects.write(localStorage,key(),projectBook);}}localStorage.setItem(key(),JSON.stringify(doc));}catch{storageBroken=true;status('Stockage indisponible. Utilise Exporter pour garder ton programme.');}}
