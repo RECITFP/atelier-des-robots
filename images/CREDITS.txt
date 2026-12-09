@@ -8,3 +8,5 @@ https://creativecommons.org/licenses/by-sa/4.0/
 
 Logo RÉCIT FP : fourni par le site https://recitfp.qc.ca/ et intégré à la demande du responsable du projet. Marque distincte des licences des photographies.
 Source : https://recitfp.qc.ca/wp-content/uploads/2026/06/RECIT-FP_Logo.png-2.png
+
+Logo compact RÉCIT FP repris à la demande du propriétaire depuis https://jfmeuniercow.github.io/simfp-vr/recit-fp.png .
