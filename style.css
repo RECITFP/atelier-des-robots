@@ -27,14 +27,14 @@
 
 .level-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}.level-controls span{font-size:.85rem}.challenge-list [data-listen]{margin:6px 0}
 /* Larger touch targets and a stable icon/text grid in the category sidebar. */
-.blocklyToolbox{min-width:190px}
-.blocklyToolbox .blocklyToolboxCategory{min-height:54px;padding:10px 16px 10px 10px!important;margin-bottom:4px}
+/* Compact categories with aligned pictograms and touch-sized rows. */
+.blocklyToolbox{min-width:156px}
+.blocklyToolbox .blocklyToolboxCategory{min-height:44px;padding:6px 12px 6px 8px!important;margin-bottom:2px}
 .blocklyToolbox .blocklyTreeRowContentContainer{width:100%}
 .blocklyToolbox .blocklyToolboxCategoryIcon{display:none!important}
-.blocklyToolbox .blocklyToolboxCategoryLabel{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:center;font-size:17px!important;line-height:26px;font-weight:600;white-space:nowrap}
-@media(max-width:600px){.blocklyToolbox{min-width:155px}.blocklyToolbox .blocklyToolboxCategory{padding-right:10px!important}.blocklyToolbox .blocklyToolboxCategoryLabel{font-size:16px!important;grid-template-columns:22px 1fr;gap:7px}}
-
-.blocklyToolboxCategoryLabel>span:first-child{font-size:16px}
-/* Compact labels while preserving the wide touch-friendly category rows. */
-.blocklyToolbox .blocklyToolboxCategoryLabel{font-size:15px!important;line-height:24px;font-weight:500}
+.blocklyToolbox .blocklyToolboxCategoryLabel{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:center;font-size:15px!important;line-height:24px;font-weight:500;white-space:nowrap}
 .blocklyToolbox .blocklyToolboxCategoryLabel>span:first-child{font-size:14px}
+/* Keep robot cards unchanged; compact action buttons without shrinking touch targets. */
+button:not(.robot-card){min-height:44px;padding:7px 12px;font-size:14px;border-radius:10px}
+#theme-toggle,.about-button{font-size:14px}
+.play,.stop{min-width:92px}
