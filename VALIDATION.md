@@ -17,3 +17,9 @@ Les tests de protocole utilisent des réponses simulées. Une validation sur un 
 
 ## Pilote radio 2,4 GHz — 9 décembre 2026
 22 tests Node passent : 18 existants et 4 tests HID (handshake de version, descripteur refusé, absence de réponse, fragmentation/remplissage). Vérification syntaxique app.js et bluetooth.js réussie. WebHID ciblé sur ordinateur ; pas de support iPad. Aucun robot, clé USB ou navigateur matériel testé. Association, stabilité radio et comportement des moteurs restent à valider physiquement.
+
+## Version 0.3.0 — connexion guidée et défis
+- Neuf exemples Blockly chargés et validés avec le compilateur et RobotEngine.
+- Guides en trois étapes pour WeDo, EV3 et mBot classique; variantes BLE/clé 2,4 GHz et modèles non pris en charge distingués.
+- Interface inspectée dans le navigateur. 22 tests automatiques passent.
+- Aucun essai de connexion sur matériel physique effectué.

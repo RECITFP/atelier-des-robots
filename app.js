@@ -16,17 +16,17 @@ function load(state){loading=true;Blockly.Events.disable();try{Blockly.serializa
 async function enter(next){if(playing||connecting)return;await leaveConnection();clearTimeout(saveTimer);save();family=next;activeKey=`atelier.robot.v1.${family}.${family==='mbot'?$('model').value:'default'}`;$('home').hidden=true;$('workshop').hidden=false;$('robot-title').textContent=`Mes blocs ${names[family]}`;$('mode').value='simulation';$('model-wrap').hidden=family!=='mbot';$('sensors').hidden=true;workspace?.dispose();workspace=Blockly.inject('blockly',{renderer:'zelos',media:'vendor/blockly/media/',sounds:false,trashcan:true,toolbox:toolbox(),maxBlocks:100,zoom:{controls:true,wheel:false,startScale:.9,maxScale:1.5,minScale:.45},move:{scrollbars:true,drag:true,wheel:true},grid:{spacing:24,length:2,colour:'#dce8e3',snap:true}});
  runner=new RobotEngine.Runner({family,onChange:render,onActive:id=>workspace?.highlightBlock(id?mapping[id.toUpperCase()]||null:null),sound:tone,say:speak});setupSensors();storageBroken=false;
  try{const raw=localStorage.getItem(key());if(raw){if(raw.length>1e6)throw Error('Sauvegarde trop grande.');const doc=JSON.parse(raw);if(doc.version!==1||doc.family!==family||!doc.state)throw Error('Sauvegarde non reconnue.');load(doc.state);}else load(libs[family].fromLegacy(example()));}catch(e){storageBroken=true;load(libs[family].fromLegacy(example()));status('Sauvegarde conservée mais illisible. Exemple temporaire ; exporte avant de remplacer.');}
- applyTheme();workspace.addChangeListener(e=>{if(loading||e.isUiEvent||playing)return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>{compile();save();},180);});updateMode();render(runner.state);
+ renderChallenges();applyTheme();workspace.addChangeListener(e=>{if(loading||e.isUiEvent||playing)return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>{compile();save();},180);});updateMode();render(runner.state);
 }
 function supported(){return family==='mbot'&&$('model').value==='radio'?!!navigator.hid:family==='ev3'?!!navigator.serial:!!navigator.bluetooth&&(family!=='mbot'||$('model').value==='classic');}
-function updateButtons(){const real=$('mode').value==='real';$('play').disabled=!program||playing||connecting||(real&&!hardware?.ready);$('connect').disabled=playing||connecting||!supported()||!$('confirm').checked||!!hardware?.ready;$('disconnect').disabled=playing||connecting||!hardware;for(const id of ['mode','model','new','example','import','undo','reset-scene'])$(id).disabled=playing||connecting;$('ultra-port').disabled=!!hardware;$('line-port').disabled=!!hardware;$('confirm').disabled=!!hardware||connecting;}
+function updateButtons(){const real=$('mode').value==='real';$('play').disabled=!program||playing||connecting||(real&&!hardware?.ready);$('connect').disabled=playing||connecting||!supported()||!$('confirm').checked||!!hardware?.ready;$('disconnect').disabled=playing||connecting||!hardware;for(const id of ['mode','model','new','example','import','undo','reset-scene'])$(id).disabled=playing||connecting;$('ultra-port').disabled=!!hardware;$('line-port').disabled=!!hardware;$('confirm').disabled=!!hardware||connecting;document.querySelectorAll('[data-challenge]').forEach(b=>b.disabled=playing||connecting);}
 function updateMode(){const real=$('mode').value==='real';$('connection').hidden=!real;$('simulation-panel').hidden=real;if(real)$('sensors').hidden=true;$('ports-wrap').hidden=family!=='mbot';
  if(family==='ev3')$('compatibility').textContent='EV3 — Chrome sur Windows : active Bluetooth et Visibilité sur la brique, désactive le mode iPhone/iPad/iPod, puis associe EV3 dans les réglages Bluetooth Windows. Sélectionne son port série ici. Roues B/C ; capteurs : 1 toucher, 2 gyroscope, 3 couleur, 4 ultrasons. Le virage nécessite le gyroscope. Pilote expérimental, non testé sur matériel.';
  else if(family==='wedo')$('compatibility').textContent='WeDo 2.0 — Bluetooth BLE. Appuie sur le bouton du hub puis sélectionne son nom. Rebranche les accessoires après connexion si nécessaire. Pilote expérimental, non testé sur matériel.';
  else if($('model').value==='radio')$('compatibility').textContent='mBot classique — clé USB 2,4 GHz. Chrome sur ordinateur requis (pas iPad). Branche la clé, allume le robot et associe son module à la clé. Sélectionne la clé USB dans la fenêtre. Le robot doit contenir le micrologiciel mCore de communication. Pilote expérimental : essais physiques à valider.';
  else $('compatibility').textContent=$('model').value==='classic'?'mBot classique avec carte mCore et module Bluetooth BLE. Il doit contenir le micrologiciel de communication mBlock. Le nom Bluetooth ne prouve pas le modèle : un adulte doit vérifier la carte. Pilote expérimental.':'Ce modèle est proposé pour identification, mais son pilote réel n’est pas encore disponible. Aucun ordre mCore ne sera envoyé. La simulation commune illustre le mBot classique.';
  if(!supported()&&!(family==='mbot'&&!['classic','radio'].includes($('model').value)))$('compatibility').textContent+=' Ce navigateur ne fournit pas l’API nécessaire.';
- $('sim-label').textContent=family==='mbot'&&$('model').value!=='classic'?'Simulation commune mBot classique':'Simulation '+names[family];updateButtons();}
+ $('sim-label').textContent=family==='mbot'&&$('model').value!=='classic'?'Simulation commune mBot classique':'Simulation '+names[family];renderConnectionGuide();updateButtons();}
 async function leaveConnection(){if(hardware){const old=hardware;hardware=null;await old.disconnect().catch(()=>{});}$('connection-status').textContent='Aucun robot connecté.';}
 function render(s){if(!family)return;const canvas=$('scene'),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#e3ebe8';ctx.lineWidth=1;for(let x=0;x<w;x+=24){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}for(let y=0;y<h;y+=24){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
  if(family==='wedo'){for(let i=0;i<2;i++){ctx.save();ctx.translate(w*(i? .65:.35),h/2);ctx.rotate((performance.now()/1000*s.motors[i])/12);ctx.strokeStyle='#267e6e';ctx.lineWidth=9;ctx.beginPath();ctx.arc(0,0,42,0,Math.PI*2);ctx.moveTo(-42,0);ctx.lineTo(42,0);ctx.moveTo(0,-42);ctx.lineTo(0,42);ctx.stroke();ctx.restore();}}
@@ -66,3 +66,44 @@ let darkMode=matchMedia('(prefers-color-scheme: dark)').matches;
 try{const saved=localStorage.getItem('atelier.theme');if(saved==='dark'||saved==='light')darkMode=saved==='dark';}catch{}
 function applyTheme(){document.documentElement.dataset.theme=darkMode?'dark':'light';$('theme-toggle').textContent=darkMode?'☀ Mode clair':'☾ Mode sombre';$('theme-toggle').setAttribute('aria-pressed',String(darkMode));workspace?.setTheme(darkMode?darkTheme:Blockly.Themes.Classic);}
 $('theme-toggle').onclick=()=>{darkMode=!darkMode;try{localStorage.setItem('atelier.theme',darkMode?'dark':'light');}catch{}applyTheme();};applyTheme();
+
+
+// Short, observable challenges; success is assessed by the child, not inferred from hardware.
+const challenges={
+ wedo:[
+  ['Une lumière bleue','Fais briller le hub en bleu.', 'Lumières → Lumière bleue. En simulation, lis « Lumière : bleu ».',[['light',{color:3}]]],
+  ['Un petit tour','Fais tourner le moteur 1 pendant une seconde, puis laisse-le s’arrêter.','Moteurs → Tourner moteur 1 à 40 % pendant 1 s. En simulation, observe la roue.',[['motor',{port:1}]]],
+  ['Coucou, obstacle !','Attends un objet proche, puis allume la lumière rouge.','Ajoute Attendre : Objet proche, puis Lumière rouge. En simulation, touche Jouer, ouvre Capteurs et rapproche l’objet avec Distance.',[['waitSensor',{rule:'Objet proche'}],['light',{color:0}]]]
+ ],
+ ev3:[
+  ['Bonjour, EV3 !','Affiche Bonjour ! sur l’écran du robot.','Écran → Afficher Bonjour ! En simulation, le message apparaît à côté du trajet.',[['screen',{text:'Bonjour !'}]]],
+  ['Un petit voyage','Avance une seconde, attends une seconde, puis recule une seconde.','Bouger → Avancer, Actions → Attendre, puis Bouger → Reculer. Utilise 40 %.',[['move'],['wait'],['move',{reverse:true}]]],
+  ['À toi de toucher','Attends une pression sur le capteur tactile, puis allume le bouton en vert.','Capteurs → Attendre bouton tactile appuyé, puis Écran → Bouton lumineux vert. En simulation, touche Jouer puis coche Capteur tactile appuyé dans Capteurs.',[['waitSensor',{rule:'touch'}],['light',{color:2}]]]
+ ],
+ mbot:[
+  ['Deux yeux bleus','Allume les deux lumières en bleu.','Lumières → les deux → bleu. En simulation, lis les couleurs à côté du trajet.',[['light',{color:3}]]],
+  ['En avant, puis au repos','Avance une seconde et arrête les moteurs.','Bouger → Avancer à 40 % pendant 1 s, puis Arrêter les moteurs.',[['move'],['stop']]],
+  ['Je vois un obstacle','Attends un obstacle à moins de 20 cm, puis allume les lumières rouges.','Capteurs → Attendre obstacle (seuil 20), puis Lumières rouges. En simulation, touche Jouer, ouvre Capteurs et règle Distance sous 20 cm.',[['waitSensor',{rule:'near',threshold:20}],['light',{color:1}]]]
+ ]
+};
+function renderChallenges(){
+ const list=$('challenge-list');list.replaceChildren();$('challenges').open=false;
+ challenges[family].forEach(([title,goal,hint,steps],i)=>{
+  const card=document.createElement('article'),heading=document.createElement('h3'),desc=document.createElement('p'),details=document.createElement('details'),summary=document.createElement('summary'),tip=document.createElement('p'),button=document.createElement('button');
+  heading.textContent=`${i+1}. ${title}`;desc.textContent=goal;summary.textContent='Un indice';tip.textContent=hint;details.append(summary,tip);button.textContent='Voir les blocs de ce défi';button.dataset.challenge=i;
+  button.onclick=()=>{if(playing||connecting)return;const blocks=steps.map(([kind,params={}])=>({id:crypto.randomUUID(),kind,port:family==='wedo'?1:0,power:40,reverse:false,seconds:1,color:2,note:60,text:'Bonjour !',count:3,rule:'near',threshold:20,degrees:90,...params}));replace(libs[family].fromLegacy(blocks));};
+  card.append(heading,desc,details,button);list.append(card);
+ });
+}
+function renderConnectionGuide(){
+ const box=$('connection-guide');box.replaceChildren();const title=document.createElement('h2');title.textContent='Connectons ton robot, avec un adulte';box.append(title);
+ const unsupportedModel=family==='mbot'&&!['classic','radio'].includes($('model').value);
+ const steps=family==='wedo'?['Allume le hub WeDo 2.0 avec son bouton. Branche ton moteur ou ton capteur.','Sur un ordinateur avec Chrome compatible, active le Bluetooth.','Coche la vérification ci-dessous, touche Connecter mon robot et choisis le hub.']:
+ family==='ev3'?['Sur Windows avec Chrome, allume EV3. Un adulte active Bluetooth et Visibilité sur la brique, et désactive le mode iPhone/iPad/iPod.','Un adulte associe EV3 dans les réglages Bluetooth de Windows. Branche les roues sur B et C ; le capteur tactile sur 1.','Coche la vérification ci-dessous, touche Connecter mon robot et choisis le port série EV3.']:
+ $('model').value==='radio'?['Branche la clé USB 2,4 GHz dans un ordinateur avec Chrome. Ce n’est pas une connexion Wi-Fi.','Allume le mBot classique. Un adulte associe le module radio à sa clé.','Coche la vérification ci-dessous, touche Connecter mon robot et sélectionne la clé.']:
+ ['Avec un adulte, vérifie que tu as un mBot classique avec un module Bluetooth BLE.','Allume le mBot et active le Bluetooth de l’ordinateur. Utilise Chrome compatible.','Coche la vérification ci-dessous, touche Connecter mon robot et choisis ton mBot.'];
+ if(unsupportedModel){const message=document.createElement('p');message.textContent='Ce modèle ne peut pas encore se connecter ici. Choisis Simulation pour essayer les blocs du mBot classique.';box.append(message);}
+ else {const list=document.createElement('ol');for(const step of steps){const li=document.createElement('li');li.textContent=step;list.append(li);}box.append(list);if(!supported()){const warning=document.createElement('p');warning.className='guide-notice';warning.textContent='La connexion directe n’est pas disponible dans ce navigateur. Sur iPad, utilise la simulation de cette page. Pour le robot réel, utilise un ordinateur avec Chrome compatible.';box.append(warning);}}
+ const help=document.createElement('details'),summary=document.createElement('summary'),text=document.createElement('p');summary.textContent='Mon robot ne se connecte pas';text.textContent='Vérifie les piles, rapproche le robot et ferme les autres applications qui pourraient y être connectées. Si tu as annulé la fenêtre, touche Connecter mon robot pour réessayer. Demande à un adulte de vérifier les autorisations de l’école.'+(family==='mbot'?' Le mBot classique doit aussi avoir son micrologiciel de communication mCore compatible.':'');help.append(summary,text);box.append(help);
+}
+$('challenges').addEventListener('toggle',()=>{if(workspace)Blockly.svgResize(workspace);});
