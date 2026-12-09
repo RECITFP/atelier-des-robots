@@ -1,0 +1,16 @@
+# Validation — 9 décembre 2026
+
+## Réalisé
+- 18 tests Node passent : compilation/JSON Blockly des trois familles, simulation EV3, mBot, WeDo, arrêt, validation, trames fragmentées, corrélation des réponses, limites des commandes réelles et deux scénarios d’annulation asynchrone.
+- Vérification syntaxique des JavaScript applicatifs.
+- Essai dans le navigateur intégré : exécution terminée des trois exemples, mouvements et puissances visibles, bloc actif surligné, mode Mon robot EV3 visible, Jouer bloqué sans connexion, mBot2/CyberPi explicitement non pris en charge.
+- Aucun message console de niveau erreur lors du parcours observé.
+- Ressources locales et licence Blockly incluses ; pas de scripts chargés depuis un CDN.
+
+## Non réalisé
+- Aucun robot physique disponible : ni rotation mécanique, ni lecture de capteur réelle, ni perte radio physique vérifiée.
+- Pas d’essai sur Windows ou Chromebook physique. Le navigateur intégré ne remplace pas ces plateformes.
+- Pas de validation d’installation sur des appareils scolaires administrés.
+- Pas de test de charge de classe, ni garantie d’arrêt matériel pour mBot/WeDo.
+
+Les tests de protocole utilisent des réponses simulées. Une validation sur un EV3 Windows + Chrome est indispensable avant une séance avec élèves.
