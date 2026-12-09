@@ -58,3 +58,5 @@ $('export').onclick=()=>{const data={version:1,family,model:$('model').value,sta
 $('import').onclick=()=>$('import-file').click();$('import-file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{if(file.size>1e6)throw Error('Fichier trop grand.');const doc=JSON.parse(await file.text());if(doc.version!==1||doc.family!==family||!doc.state)throw Error('Ce fichier ne correspond pas à ce robot.');const test=new Blockly.Workspace();try{Blockly.Events.disable();Blockly.serialization.workspaces.load(doc.state,test);RobotEngine.validate(libs[family].compile(test).program);}finally{test.dispose();Blockly.Events.enable();}replace(doc.state);}catch(error){status('Import refusé : '+error.message);}};
 window.addEventListener('resize',()=>{if(workspace)Blockly.svgResize(workspace);});document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();save();}});window.addEventListener('pagehide',()=>{stop();hardware?.disconnect().catch(()=>{});});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+$('about-open').onclick=()=>$('about-dialog').showModal();
