@@ -33,8 +33,19 @@
 .blocklyToolbox .blocklyTreeRowContentContainer{width:100%}
 .blocklyToolbox .blocklyToolboxCategoryIcon{display:none!important}
 .blocklyToolbox .blocklyToolboxCategoryLabel{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:center;font-size:15px!important;line-height:24px;font-weight:500;white-space:nowrap}
-.blocklyToolbox .blocklyToolboxCategoryLabel>span:first-child{font-size:14px}
+.blocklyToolbox .blocklyToolboxCategoryLabel>span:first-child{font-size:12px}
 /* Keep robot cards unchanged; compact action buttons without shrinking touch targets. */
 button:not(.robot-card){min-height:44px;padding:7px 12px;font-size:14px;border-radius:10px}
 #theme-toggle,.about-button{font-size:14px}
 .play,.stop{min-width:92px}
+
+/* Keep the scene compact so the programming area stays close by. */
+.simulation-panel{grid-template-columns:minmax(0,345px) minmax(0,1fr);gap:16px;padding:10px;margin-top:10px;align-items:start}
+.simulation-panel canvas{width:100%;height:auto;max-height:200px;object-fit:contain;aspect-ratio:620/360;align-self:center}
+.simulation-panel p{margin:6px 0;font-size:14px}
+.simulation-panel strong{font-size:15px}
+.simulation-settings{padding:4px 0;font-size:14px}
+.simulation-settings summary{margin-bottom:6px}
+.simulation-settings select{min-height:36px;padding:4px 8px;font-size:14px}
+.simulation-settings small{margin-top:6px}
+@media(max-width:600px){.simulation-panel{grid-template-columns:1fr}.simulation-panel canvas{max-width:345px;justify-self:center}.simulation-panel{gap:8px}}
