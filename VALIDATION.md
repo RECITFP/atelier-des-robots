@@ -26,3 +26,6 @@ Les tests de protocole utilisent des réponses simulées. Une validation sur un 
 
 ## Version 0.4.0 — scène interactive
 Robot dessiné par famille, piste noire, zone rouge, deux obstacles positionnables au toucher ou avec boutons. Distance, contact et capteurs de surface issus de la scène; sélection manuelle conservée. WeDo reste un montage fixe avec moteur animé. Simulation illustrative, non calibrée sur du matériel. 25 tests passent, dont distance, collision, piste/couleur et mode manuel.
+
+## Version 0.5.0 — Mes projets
+Cartes par robot/modèle, création, duplication, renommage, suppression confirmée, projet actif persistant. Sauvegarde historique conservée; import dans un nouveau projet, nom inclus dans l’export. Parcours navigateur vérifié avec rechargement. 27 tests passent, dont isolation des projets et rejet des données illisibles sans écrasement.
