@@ -6,7 +6,7 @@ Une webapp en français pour apprendre à programmer au primaire avec des blocs 
 
 ## Ouvrir
 
-[Ouvrir l’atelier](https://jfmeuniercow.github.io/atelier-des-robots/)
+[Ouvrir l’atelier](https://recitfp.github.io/atelier-des-robots/)
 
 L’accueil sert uniquement à choisir WeDo 2.0, EV3 ou mBot. Chaque robot possède ses blocs et les modes **Simulation / Mon robot**. La simulation reste utilisable sans Bluetooth. Les modèles mBot Ranger, Mega, mBot2/Neo et 2,4 GHz sont présents pour identification ; leur simulation est le modèle pédagogique commun du mBot classique, pas une reproduction complète de leur matériel.
 
