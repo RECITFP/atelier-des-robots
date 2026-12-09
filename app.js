@@ -34,7 +34,7 @@ async function enter(next){if(playing||connecting)return;stopInstruction();await
  initProjects();updateLevel();renderChallenges();applyTheme();workspace.addChangeListener(e=>{if(loading||e.isUiEvent||playing)return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>{compile();save();},180);});updateMode();render(runner.state);
 }
 function supported(){return family==='mbot'&&$('model').value==='radio'?!!navigator.hid:family==='ev3'?!!navigator.serial:!!navigator.bluetooth&&(family!=='mbot'||$('model').value==='classic');}
-function updateButtons(){const real=$('mode').value==='real';$('play').disabled=!program||playing||connecting||(real&&!hardware?.ready);$('connect').disabled=playing||connecting||!supported()||!$('confirm').checked||!!hardware?.ready;$('disconnect').disabled=playing||connecting||!hardware;for(const id of ['mode','model','new','example','import','undo','reset-scene','projects-open','more-blocks'])$(id).disabled=playing||connecting;$('ultra-port').disabled=!!hardware;$('line-port').disabled=!!hardware;$('confirm').disabled=!!hardware||connecting;document.querySelectorAll('[data-challenge],[data-listen]').forEach(b=>b.disabled=playing||connecting||(b.hasAttribute('data-listen')&&!('speechSynthesis'in window))); }
+function updateButtons(){const real=$('mode').value==='real';$('play').disabled=!program||playing||connecting||(real&&!hardware?.ready);$('connect').disabled=playing||connecting||!supported()||!$('confirm').checked||!!hardware?.ready;$('disconnect').disabled=playing||connecting||!hardware;for(const id of ['mode','model','new','example','import','undo','reset-scene','projects-open','more-blocks'])$(id).disabled=playing||connecting;$('ultra-port').disabled=!!hardware;$('line-port').disabled=!!hardware;$('confirm').disabled=!!hardware||connecting;document.querySelectorAll('[data-challenge],[data-listen]').forEach(b=>b.disabled=playing||connecting||false); }
 function updateMode(){const real=$('mode').value==='real';$('connection').hidden=!real;$('simulation-panel').hidden=real;if(real)$('sensors').hidden=true;$('ports-wrap').hidden=family!=='mbot';
  if(family==='ev3')$('compatibility').textContent='EV3 — Chrome sur Windows : active Bluetooth et Visibilité sur la brique, désactive le mode iPhone/iPad/iPod, puis associe EV3 dans les réglages Bluetooth Windows. Sélectionne son port série ici. Roues B/C ; capteurs : 1 toucher, 2 gyroscope, 3 couleur, 4 ultrasons. Le virage nécessite le gyroscope. Pilote expérimental, non testé sur matériel.';
  else if(family==='wedo')$('compatibility').textContent='WeDo 2.0 — Bluetooth BLE. Appuie sur le bouton du hub puis sélectionne son nom. Rebranche les accessoires après connexion si nécessaire. Pilote expérimental, non testé sur matériel.';
@@ -105,7 +105,7 @@ function renderChallenges(){
   const card=document.createElement('article'),heading=document.createElement('h3'),desc=document.createElement('p'),details=document.createElement('details'),summary=document.createElement('summary'),tip=document.createElement('p'),button=document.createElement('button');
   heading.textContent=`${i+1}. ${title}`;desc.textContent=goal;summary.textContent='Un indice';tip.textContent=hint;details.append(summary,tip);button.textContent='Voir les blocs de ce défi';button.dataset.challenge=i;
   button.onclick=()=>{if(playing||connecting)return;const blocks=steps.map(([kind,params={}])=>({id:crypto.randomUUID(),kind,port:family==='wedo'?1:0,power:40,reverse:false,seconds:1,color:2,note:60,text:'Bonjour !',count:3,rule:'near',threshold:20,degrees:90,...params}));replace(libs[family].fromLegacy(blocks));};
-  const listen=document.createElement('button');listen.type='button';listen.dataset.listen='';listen.textContent='🔊 Écouter la consigne';listen.onclick=()=>readInstruction(`${title}. ${goal} Un indice : ${hint}`,listen);if(!('speechSynthesis' in window)){listen.disabled=true;listen.textContent='Lecture indisponible';}card.append(heading,desc,listen,details,button);list.append(card);
+  const listen=document.createElement('button');listen.type='button';listen.dataset.listen='';listen.textContent='🔊 Écouter la consigne';listen.onclick=()=>readInstruction(`audio/${family}-${i}.wav`,listen);card.append(heading,desc,listen,details,button);list.append(card);
  });
 }
 function renderConnectionGuide(){
@@ -154,15 +154,13 @@ function showProjects(){
 $('projects-open').onclick=()=>{save();showProjects();$('projects-dialog').showModal();};$('project-create').onclick=()=>createProject();
 
 let instruction=null,instructionButton=null;
-function stopInstruction(){if(instruction){instruction.onend=instruction.onerror=null;speechSynthesis.cancel();instruction=null;}if(instructionButton){instructionButton.textContent='🔊 Écouter la consigne';instructionButton=null;}}
-function readInstruction(text,button){
+function stopInstruction(){if(instruction){instruction.onended=instruction.onerror=null;instruction.pause();instruction.currentTime=0;instruction=null;}if(instructionButton){instructionButton.textContent='🔊 Écouter la consigne';instructionButton=null;}}
+function readInstruction(url,button){
  if(playing||connecting)return;
  const same=instructionButton===button;stopInstruction();if(same)return;
- if(!('speechSynthesis'in window)){status('La lecture des consignes est indisponible dans ce navigateur.');return;}
- const utterance=new SpeechSynthesisUtterance(text);instruction=utterance;instructionButton=button;utterance.lang='fr-CA';utterance.rate=.85;
- button.textContent='■ Arrêter la lecture';
- utterance.onend=()=>{if(instruction===utterance){instruction=null;if(instructionButton)instructionButton.textContent='🔊 Écouter la consigne';instructionButton=null;}};
- utterance.onerror=()=>{if(instruction===utterance){stopInstruction();status('La lecture n’a pas démarré. Tu peux lire la consigne à l’écran.');}};
- speechSynthesis.speak(utterance);
+ const clip=new Audio(url);instruction=clip;instructionButton=button;button.textContent='■ Arrêter la lecture';
+ clip.onended=()=>{if(instruction===clip)stopInstruction();};
+ const failed=()=>{if(instruction===clip){stopInstruction();status('Audio indisponible. Vérifie ta connexion puis réessaie.');}};
+ clip.onerror=failed;clip.play().catch(failed);
 }
 $('more-blocks').onclick=()=>{if(playing||connecting)return;beginner=!beginner;try{localStorage.setItem('atelier.level',beginner?'beginner':'all');}catch{}updateLevel();};

@@ -32,3 +32,6 @@ Cartes par robot/modèle, création, duplication, renommage, suppression confirm
 
 ## Version 0.6.0 — débutant et consignes lues
 Sept blocs essentiels par famille, pictogrammes dans les catégories, bascule persistante vers tous les blocs. Comparaison des programmes avant/après bascule : inchangés pour les trois robots. Lecture des consignes via synthèse vocale française à débit 0,85; bouton arrêt et annulation avant exécution. Appel vocal vérifié avec doublure navigateur, écoute réelle et voix disponibles sur les iPad à valider. 27 tests passent.
+
+## Version 0.6.1 — voix Piper
+Neuf consignes pré-synthétisées avec Piper 1.9.0 / fr_FR-siwis-medium. WAV PCM 22 050 Hz inclus dans le cache hors ligne. Crédits dans audio/CREDITS.txt. Lecture et arrêt vérifiés dans Chromium (temps de lecture progressant, aucune voix système pour les consignes); qualité perçue et lecture sur iPad physique non vérifiées. Les blocs Dire libres conservent la synthèse système.

@@ -1,0 +1,11 @@
+{
+  "wedo-0": "Une lumière bleue. Fais briller le hub en bleu. Un indice : Lumières , puis  Lumière bleue. En simulation, lis « Lumière : bleu ».",
+  "wedo-1": "Un petit tour. Fais tourner le moteur 1 pendant une seconde, puis laisse-le s’arrêter. Un indice : Moteurs , puis  Tourner moteur 1 à quarante pour cent pendant une seconde. En simulation, observe la roue.",
+  "wedo-2": "Coucou, obstacle ! Attends un objet proche, puis allume la lumière rouge. Un indice : Ajoute Attendre : Objet proche, puis Lumière rouge. En simulation, touche Jouer, touche Obstacle devant moi.",
+  "ev3-0": "Bonjour, é vé trois ! Affiche Bonjour ! sur l’écran du robot. Un indice : Écran , puis  Afficher Bonjour ! En simulation, le message apparaît à côté du trajet.",
+  "ev3-1": "Un petit voyage. Avance une seconde, attends une seconde, puis recule une seconde. Un indice : Bouger , puis  Avancer, Actions , puis  Attendre, puis Bouger , puis  Reculer. Utilise quarante pour cent.",
+  "ev3-2": "À toi de toucher. Attends une pression sur le capteur tactile, puis allume le bouton en vert. Un indice : Capteurs , puis  Attendre bouton tactile appuyé, puis Écran , puis  Bouton lumineux vert. En simulation, touche Jouer choisis Capteurs : À la main, puis coche Capteur tactile appuyé dans Capteurs.",
+  "mbot-0": "Deux yeux bleus. Allume les deux lumières en bleu. Un indice : Lumières , puis  les deux , puis  bleu. En simulation, lis les couleurs à côté du trajet.",
+  "mbot-1": "En avant, puis au repos. Avance une seconde et arrête les moteurs. Un indice : Bouger , puis  Avancer à quarante pour cent pendant une seconde, puis Arrêter les moteurs.",
+  "mbot-2": "Je vois un obstacle. Attends un obstacle à moins de vingt centimètres, puis allume les lumières rouges. Un indice : Capteurs , puis  Attendre obstacle (seuil 20), puis Lumières rouges. En simulation, touche Jouer, touche Obstacle devant moi."
+}
