@@ -1,0 +1,4 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const scene=require('../simulation.js');const {state,matches}=require('../engine.js');
+test('scene distance triggers all robot obstacle conditions',()=>{for(const family of ['wedo','ev3','mbot']){scene.reset();const s=state();scene.place(0,0,-45);scene.update(s,family);assert(matches({rule:family==='wedo'?'Objet proche':'near',threshold:20},s,family));scene.place(0,160,90);scene.update(s,family);assert(s.distance>=70);}});
+test('obstacles block movement and manual sensors are preserved',()=>{scene.reset();let s=state();scene.update(s,'ev3');s.y=-60;scene.update(s,'ev3');assert.equal(s.y,0);s.distance=123;scene.update(s,'ev3',false);assert.equal(s.distance,123);});
+test('track and red patch feed surface sensors',()=>{scene.reset();let s=state();s.x=-25;s.y=0;scene.update(s,'mbot');assert(s.lineLeft||s.lineRight);s.x=-60;s.y=-35;scene.update(s,'ev3');assert.equal(s.color,'rouge');});

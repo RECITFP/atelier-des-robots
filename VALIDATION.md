@@ -23,3 +23,6 @@ Les tests de protocole utilisent des réponses simulées. Une validation sur un 
 - Guides en trois étapes pour WeDo, EV3 et mBot classique; variantes BLE/clé 2,4 GHz et modèles non pris en charge distingués.
 - Interface inspectée dans le navigateur. 22 tests automatiques passent.
 - Aucun essai de connexion sur matériel physique effectué.
+
+## Version 0.4.0 — scène interactive
+Robot dessiné par famille, piste noire, zone rouge, deux obstacles positionnables au toucher ou avec boutons. Distance, contact et capteurs de surface issus de la scène; sélection manuelle conservée. WeDo reste un montage fixe avec moteur animé. Simulation illustrative, non calibrée sur du matériel. 25 tests passent, dont distance, collision, piste/couleur et mode manuel.

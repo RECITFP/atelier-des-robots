@@ -20,3 +20,5 @@
 .about-logo{display:inline-block;background:#fff;border-radius:8px;padding:8px;line-height:0}.about-logo img{display:block;width:98px;height:auto}
 
 #challenges{max-width:none;margin-top:16px;padding:16px;border:1px solid #78959e;border-radius:16px}.challenge-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.challenge-list article{padding:16px;border:1px solid #78959e;border-radius:12px}.challenge-list h3{margin:0;font-size:1.1rem}.challenge-list p,#connection-guide li{line-height:1.5}.challenge-list button{width:100%}#connection-guide h2{font-size:1.2rem}#connection-guide li{margin-bottom:10px}.guide-notice{border-left:4px solid #df8a24;padding:12px}@media(max-width:760px){.challenge-list{grid-template-columns:1fr}}
+
+.simulation-panel canvas{height:auto;aspect-ratio:620/360;touch-action:manipulation}.simulation-panel{align-items:center}.simulation-panel button{margin-bottom:6px}
