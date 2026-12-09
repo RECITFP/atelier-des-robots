@@ -3,3 +3,14 @@
 .robot-photo{width:100%;height:220px;object-fit:contain;background:white;border-radius:18px;display:block;margin-bottom:16px}
 
 .site-identity{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.site-identity img{width:180px;height:auto;display:block}.version{font-size:.85rem;color:#49666b}.about-button{font-size:1rem;padding:10px 16px}#about-dialog{max-width:680px;line-height:1.6}header{flex-wrap:wrap;gap:16px}@media(max-width:650px){.site-identity{gap:12px}.site-identity img{width:145px}.version{font-size:.75rem}}
+
+:root[data-theme=dark]{color-scheme:dark;color:#e6f0f2;background:#101c22}
+[data-theme=dark] header,[data-theme=dark] .robot-card,[data-theme=dark] .simulation-panel,[data-theme=dark] dialog{background:#1b2e37;border-color:#3d5963}
+[data-theme=dark] button:not(.play):not(.stop),[data-theme=dark] select{background:#253d47;color:#e6f0f2;border-color:#506973}
+[data-theme=dark] header a,[data-theme=dark] a{color:#8edbd7}
+[data-theme=dark] header span,[data-theme=dark] .intro,[data-theme=dark] .robot-card p,[data-theme=dark] .privacy,[data-theme=dark] small{color:#bdd0d6}
+[data-theme=dark] .eyebrow{color:#99cbbd}
+[data-theme=dark] #connection,[data-theme=dark] #sensors{background:#233b49}
+[data-theme=dark] #blockly{background:#17272e;border-color:#506973}
+.site-identity>a{background:white;padding:5px 10px;border-radius:10px}
+.site-identity .version{display:inline}#theme-toggle{font-size:.9rem}
