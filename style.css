@@ -35,3 +35,6 @@
 @media(max-width:600px){.blocklyToolbox{min-width:155px}.blocklyToolbox .blocklyToolboxCategory{padding-right:10px!important}.blocklyToolbox .blocklyToolboxCategoryLabel{font-size:16px!important;grid-template-columns:22px 1fr;gap:7px}}
 
 .blocklyToolboxCategoryLabel>span:first-child{font-size:16px}
+/* Compact labels while preserving the wide touch-friendly category rows. */
+.blocklyToolbox .blocklyToolboxCategoryLabel{font-size:15px!important;line-height:24px;font-weight:500}
+.blocklyToolbox .blocklyToolboxCategoryLabel>span:first-child{font-size:14px}
