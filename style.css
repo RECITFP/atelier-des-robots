@@ -14,3 +14,5 @@
 [data-theme=dark] #blockly{background:#17272e;border-color:#506973}
 .site-identity>a{background:white;padding:5px 10px;border-radius:10px}
 .site-identity .version{display:inline}#theme-toggle{font-size:.9rem}
+
+.site-brand{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.brand-logo{display:inline-block;background:white;border-radius:6px;padding:3px 6px}.brand-logo img{display:block;width:110px;height:auto}header{align-items:center}
