@@ -1,0 +1,7 @@
+Mode: image_gen, retouche, transparent_background=true
+
+wedo: Remove the entire photographic background from this wedo robot photo. Preserve the exact real assembled robot, its geometry, colors, parts and camera angle. Isolate the robot centered with modest padding on true transparent alpha background. Remove table, room, laptop, paper and background shadows. Preserve robot cables but remove any cable extending out of frame. Entire robot visible. No invented parts, no text, no checkerboard, no white backdrop.
+
+mbot: Remove the entire photographic background from this mbot robot photo. Preserve the exact real assembled robot, its geometry, colors, parts and camera angle. Isolate the robot centered with modest padding on true transparent alpha background. Remove table, room, laptop, paper and background shadows. Preserve robot cables but remove any cable extending out of frame. Entire robot visible. No invented parts, no text, no checkerboard, no white backdrop.
+
+ev3: Remove the entire photographic background from this ev3 robot photo. Preserve the exact real assembled robot, its geometry, colors, parts and camera angle. Isolate the robot centered with modest padding on true transparent alpha background. Remove table, room, laptop, paper and background shadows. Preserve robot cables but remove any cable extending out of frame. Entire robot visible. No invented parts, no text, no checkerboard, no white backdrop.

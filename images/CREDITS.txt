@@ -10,3 +10,9 @@ Logo RÉCIT FP : fourni par le site https://recitfp.qc.ca/ et intégré à la de
 Source : https://recitfp.qc.ca/wp-content/uploads/2026/06/RECIT-FP_Logo.png-2.png
 
 Logo compact RÉCIT FP repris à la demande du propriétaire depuis https://jfmeuniercow.github.io/simfp-vr/recit-fp.png .
+
+Visuels transparents (version 0.2.7) : détourage assisté par IA avec image_gen.
+WeDo : adaptation de wedo.jpg, Klaus-Dieter Keller, CC0.
+mBot : adaptation de mbot.jpg, Wallounada, CC BY-SA 4.0.
+EV3 assemblé : Javier Leiva, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Lego_Mindstorms_EV3_Robot.jpg
+Les adaptations mBot et EV3 sont distribuées sous CC BY-SA 4.0 : https://creativecommons.org/licenses/by-sa/4.0/
