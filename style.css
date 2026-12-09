@@ -31,5 +31,7 @@
 .blocklyToolbox .blocklyToolboxCategory{min-height:54px;padding:10px 16px 10px 10px!important;margin-bottom:4px}
 .blocklyToolbox .blocklyTreeRowContentContainer{width:100%}
 .blocklyToolbox .blocklyToolboxCategoryIcon{display:none!important}
-.blocklyToolbox .blocklyToolboxCategoryLabel{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:center;font-size:19px!important;line-height:28px;font-weight:600;white-space:nowrap}
-@media(max-width:600px){.blocklyToolbox{min-width:155px}.blocklyToolbox .blocklyToolboxCategory{padding-right:10px!important}.blocklyToolbox .blocklyToolboxCategoryLabel{font-size:17px!important;grid-template-columns:22px 1fr;gap:7px}}
+.blocklyToolbox .blocklyToolboxCategoryLabel{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:center;font-size:17px!important;line-height:26px;font-weight:600;white-space:nowrap}
+@media(max-width:600px){.blocklyToolbox{min-width:155px}.blocklyToolbox .blocklyToolboxCategory{padding-right:10px!important}.blocklyToolbox .blocklyToolboxCategoryLabel{font-size:16px!important;grid-template-columns:22px 1fr;gap:7px}}
+
+.blocklyToolboxCategoryLabel>span:first-child{font-size:16px}
