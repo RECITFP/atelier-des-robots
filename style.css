@@ -24,3 +24,5 @@
 .simulation-panel canvas{height:auto;aspect-ratio:620/360;touch-action:manipulation}.simulation-panel{align-items:center}.simulation-panel button{margin-bottom:6px}
 
 #projects-dialog{width:min(950px,94vw);max-width:950px}#project-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0}#project-list article{border:1px solid #78959e;padding:14px;border-radius:14px}#project-list img{height:90px;width:100%;object-fit:contain}#project-list button{margin:4px;padding:8px;font-size:.85rem}.project-heading button{margin-left:12px}
+
+.level-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}.level-controls span{font-size:.85rem}.challenge-list [data-listen]{margin:6px 0}

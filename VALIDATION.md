@@ -29,3 +29,6 @@ Robot dessiné par famille, piste noire, zone rouge, deux obstacles positionnabl
 
 ## Version 0.5.0 — Mes projets
 Cartes par robot/modèle, création, duplication, renommage, suppression confirmée, projet actif persistant. Sauvegarde historique conservée; import dans un nouveau projet, nom inclus dans l’export. Parcours navigateur vérifié avec rechargement. 27 tests passent, dont isolation des projets et rejet des données illisibles sans écrasement.
+
+## Version 0.6.0 — débutant et consignes lues
+Sept blocs essentiels par famille, pictogrammes dans les catégories, bascule persistante vers tous les blocs. Comparaison des programmes avant/après bascule : inchangés pour les trois robots. Lecture des consignes via synthèse vocale française à débit 0,85; bouton arrêt et annulation avant exécution. Appel vocal vérifié avec doublure navigateur, écoute réelle et voix disponibles sur les iPad à valider. 27 tests passent.
