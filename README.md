@@ -96,3 +96,14 @@ Paramètres du dépôt → Pages → Deploy from a branch → `main` → `/ (roo
 - [Compatibilité Web Bluetooth](https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API)
 
 Les encodeurs de ce projet sont des implémentations indépendantes des formats de trames. Aucun micrologiciel constructeur n’est inclus. Blockly est distribué sous [Apache 2.0](vendor/blockly/LICENSE). Voir [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## mBot classique avec clé USB 2,4 GHz
+Pilote WebHID expérimental pour la clé VID 0416 / PID FFFF ; aucun essai physique effectué. Utiliser Chrome sur ordinateur avec WebHID autorisé. Safari et iPad ne permettent pas cette connexion directe. Aucun logiciel mBlock ou mLink ne tourne pendant l’utilisation, mais le robot doit déjà avoir un micrologiciel compatible avec les commandes mCore.
+1. Installer le module radio dans le mBot et allumer le robot.
+2. Si nécessaire, presser le bouton du module jusqu’au clignotement rapide, puis brancher sa clé au PC ; attendre que le voyant soit fixe. Associer une équipe à la fois.
+3. Dans mBot, choisir Mon robot puis « mBot classique — clé USB 2,4 GHz ».
+4. Confirmer le modèle et sélectionner la clé dans la fenêtre de connexion.
+5. Une réponse de version du robot est nécessaire avant d’autoriser Jouer. Essayer d’abord une lumière, puis un mouvement de 1 seconde à 20 %.
+Une connexion USB ne garantit pas la liaison radio. Si le robot ne répond pas, vérifier l’association, les piles et le micrologiciel. La connexion ne téléverse ni ne remplace le micrologiciel. Si un moteur continue après une perte radio, éteindre le robot.
+
+Format indépendant : rapport HID 0 ; premier octet = longueur utile, puis trame série FF55, remplissage à la taille du descripteur USB. Sources consultées : https://github.com/xeecos/python-for-mbot/blob/master/lib/mBot.py et https://qiniu.makeblock.com/makeblock-download/mblock/docs/getting-started-with-mblock.pdf . Aucun code tiers copié.

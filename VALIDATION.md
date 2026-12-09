@@ -14,3 +14,6 @@
 - Pas de test de charge de classe, ni garantie d’arrêt matériel pour mBot/WeDo.
 
 Les tests de protocole utilisent des réponses simulées. Une validation sur un EV3 Windows + Chrome est indispensable avant une séance avec élèves.
+
+## Pilote radio 2,4 GHz — 9 décembre 2026
+22 tests Node passent : 18 existants et 4 tests HID (handshake de version, descripteur refusé, absence de réponse, fragmentation/remplissage). Vérification syntaxique app.js et bluetooth.js réussie. WebHID ciblé sur ordinateur ; pas de support iPad. Aucun robot, clé USB ou navigateur matériel testé. Association, stabilité radio et comportement des moteurs restent à valider physiquement.
