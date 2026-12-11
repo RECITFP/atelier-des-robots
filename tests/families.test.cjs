@@ -18,3 +18,21 @@ test('Python SPIKE généré contient le programme',()=>{const py=D.spikePython(
 test('EV3 USB : rapport HID de 1024 octets et réponse décodée',async()=>{const sent=[];const listeners={};const device={opened:true,collections:[],addEventListener:(n,f)=>listeners[n]=f,removeEventListener(){},close:async()=>{},sendReport:async(id,data)=>{sent.push([id,data]);const n=data[0]|data[1]<<8;const reply=new Uint8Array(1024);reply.set([4,0,data[2],data[3],2,77]);setTimeout(()=>listeners.inputreport({data:new DataView(reply.buffer)}),1);}};
  globalThis.navigator={hid:{requestDevice:async()=>[device],addEventListener(){},removeEventListener(){}}};
  const link=new H.EV3USBLink(()=>{});await link.connect();assert.equal(link.ready,true);assert.equal(sent[0][0],0);assert.equal(sent[0][1].length,1024);assert.deepEqual([...sent[0][1].slice(0,10)],[...H.ev3Frame(1,[0x81,0x12,0x60],1)]);await link.disconnect();delete globalThis.navigator;});
+const MC=require('../makecode.js');
+test('MakeCode : export puis import redonne les mêmes blocs EV3',()=>{const prog=[fill('ev3',['move',{power:50}]),fill('ev3',['turn',{degrees:90,reverse:true}]),fill('ev3',['repeatStart',{count:4}]),fill('ev3',['ifSensor',{rule:'near',threshold:15}]),fill('ev3',['light',{color:1}]),fill('ev3',['end']),fill('ev3',['motor',{port:0,power:30,seconds:1.5,reverse:true}]),fill('ev3',['end']),fill('ev3',['screen',{text:'Salut "toi"'}]),fill('ev3',['tone',{note:67,seconds:.5}]),fill('ev3',['wait',{seconds:2}]),fill('ev3',['waitSensor',{rule:'touch'}]),fill('ev3',['waitSensor',{rule:'dark',threshold:30}]),fill('ev3',['stop'])];
+ const js=MC.toMakeCode(prog);assert.match(js,/motors\.largeBC\.tank\(50, 50, 1000, MoveUnit\.MilliSeconds\)/);
+ const {blocks,warnings}=MC.fromMakeCode(js);assert.deepEqual(warnings,[]);
+ const pick=b=>[b.kind,b.power,b.reverse,b.seconds,b.degrees,b.count,b.rule,b.threshold,b.color,b.note,b.text,b.port];
+ const keys={move:[0,1,2,3],turn:[0,2,4],repeatStart:[0,5],ifSensor:[0,6,7],light:[0,8],end:[0],motor:[0,1,2,3,11],screen:[0,10],tone:[0,9,3],wait:[0,3],waitSensor:[0,6],stop:[0]};
+ const view=b=>{const v=pick(b);return keys[b.kind].map(i=>v[i]).concat(b.kind==='waitSensor'&&b.rule==='dark'?[b.threshold]:[]);};
+ assert.deepEqual(blocks.map(view),prog.map(view));
+ const w=new B.Workspace();B.serialization.workspaces.load(libs.ev3.fromLegacy(blocks),w);E.validate(libs.ev3.compile(w).program);w.dispose();});
+test('MakeCode : code écrit dans MakeCode (forever, Note, steer) et éléments inconnus signalés',()=>{const js=`forever(function () {
+    motors.largeBC.steer(0, 50, 2, MoveUnit.Seconds)
+    music.playTone(Note.C, music.beat(BeatFraction.Whole))
+    if (sensors.touch1.isPressed()) {
+        brick.setStatusLight(StatusLight.GreenFlash)
+    }
+    control.runInParallel(function () {})
+    pause(500)
+})`;const {blocks,warnings}=MC.fromMakeCode(js);assert.deepEqual(blocks.map(b=>b.kind),['repeatStart','move','tone','ifSensor','light','end','wait','end']);assert.equal(blocks[1].seconds,2);assert.equal(blocks[4].color,2);assert.ok(warnings.some(w=>/Toujours/.test(w)));assert.ok(warnings.some(w=>/clignotante/.test(w)));assert.ok(warnings.some(w=>/runInParallel/.test(w)));assert.throws(()=>MC.fromMakeCode('let x = 3'),/Aucun bloc/);});
