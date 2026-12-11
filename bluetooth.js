@@ -59,6 +59,31 @@ class BLELink extends Link{
  async setup(options,service,tx,rx){if(!navigator.bluetooth)throw Error('Web Bluetooth indisponible. Utilise Chrome compatible sur Windows ou Chromebook.');this.device=await navigator.bluetooth.requestDevice(options);this.device.addEventListener('gattserverdisconnected',()=>this.dropped());const server=await this.device.gatt.connect();this.server=server;const svc=await server.getPrimaryService(service);this.tx=await svc.getCharacteristic(tx);if(rx){this.rx=await svc.getCharacteristic(rx);this.rx.addEventListener('characteristicvaluechanged',e=>{try{this.parser.feed(new Uint8Array(e.target.value.buffer,e.target.value.byteOffset,e.target.value.byteLength));}catch(error){this.dropped(error.message);}});await this.rx.startNotifications();}}
  async disconnect(){try{await this.stop();}catch{}this.device?.gatt.disconnect();this.dropped('Robot déconnecté.');}
 }
+class EV3USBLink extends EV3Link {
+ /* Câble USB : la brique EV3 se présente comme un périphérique HID (0x0694:0x0005), rapports de 1024 octets sans identifiant.
+    Mêmes commandes directes qu’en Bluetooth : seule l’enveloppe change. Fonctionne avec Chrome ou Edge sur Windows, Mac et Chromebook. */
+ async connect(){
+  if(!navigator.hid)throw Error('Le câble USB nécessite Chrome ou Edge sur ordinateur (Windows, Mac ou Chromebook). Indisponible sur iPad.');
+  try{
+   const devices=await navigator.hid.requestDevice({filters:[{vendorId:0x0694,productId:0x0005}]});
+   if(!devices.length)throw Error('Sélection annulée.');
+   this.device=devices[0];if(!this.device.opened)await this.device.open();
+   const reports=[];const visit=c=>{reports.push(...(c.outputReports||[]));for(const child of c.children||[])visit(child);};
+   for(const c of this.device.collections)visit(c);
+   const report=reports.find(r=>r.reportId===0);
+   this.reportSize=report?Math.ceil(report.items.reduce((n,i)=>n+i.reportSize*i.reportCount,0)/8):1024;
+   if(this.reportSize<32||this.reportSize>1024)this.reportSize=1024;
+   this.input=e=>{try{const b=new Uint8Array(e.data.buffer,e.data.byteOffset,e.data.byteLength);const n=b[0]|b[1]<<8;if(n<3||n+2>b.length)return;this.parser.feed(b.slice(0,n+2));}catch(error){this.disconnect().catch(()=>{});this.dropped(error.message);}};
+   this.removed=e=>{if(e.device===this.device)this.dropped('Câble USB débranché. Vérifie les moteurs du robot.');};
+   this.device.addEventListener('inputreport',this.input);navigator.hid.addEventListener('disconnect',this.removed);
+   const battery=await this.command([0x81,0x12,0x60],1);if(battery.length!==1||battery[0]>100)throw Error('Cet appareil ne répond pas comme un EV3.');
+   this.ready=true;await this.stop();this.onStatus('EV3 connecté par câble USB — batterie '+battery[0]+' %. Pilote à valider sur matériel.');
+  }catch(e){await this.disconnect();throw e;}
+ }
+ write(data){return this.enqueue(async()=>{if(!this.device?.opened)throw Error('Câble EV3 débranché.');if(data.length>this.reportSize)throw Error('Commande trop longue pour le câble.');const r=new Uint8Array(this.reportSize);r.set(data);await this.device.sendReport(0,r);});}
+ async stop(){this.epoch++;if(this.device?.opened)await this.write(ev3Frame(0,stopEV3,0,false));}
+ async disconnect(){try{await this.stop();}catch{}this.dropped('EV3 déconnecté.');const d=this.device;this.device=null;try{d?.removeEventListener('inputreport',this.input);navigator.hid?.removeEventListener('disconnect',this.removed);await d?.close();}catch{}}
+}
 class MBotLink extends BLELink{
  constructor(onStatus,ports={ultra:3,line:2}){super(onStatus);this.family='mbot';this.ports=ports;this.parser=new Replies('mbot',(id,data)=>this.response(id,data));}
  async connect(){try{await this.setup({filters:[{services:[0xffe1]}],optionalServices:[0xffe1]},0xffe1,0xffe3,0xffe2);const version=await this.get(0,[]);if(version[0]!==4)throw Error('Micrologiciel mBlock non reconnu.');this.ready=true;await this.stop();this.onStatus('Module connecté. Modèle mCore confirmé par l’adulte ; essais physiques à valider.');}catch(e){await this.disconnect();throw e;}}
@@ -126,5 +151,5 @@ class WeDoLink extends BLELink{
  async condition(b){this.require();if(b.rule==='Bouton du hub appuyé'){if(this.button===null)throw Error('Appuie une fois sur le bouton du hub, puis relance.');return this.button;}const motion=b.rule.startsWith('Objet'),kind=motion?35:34;const entry=Object.entries(this.kinds).find(([,v])=>v===kind);const r=entry&&this.readings[entry[0]];if(!r||Date.now()-r.at>5000)throw Error('Capteur WeDo absent ou mesure trop ancienne.');return root.RobotEngine.matches(b,{distance:r.distance,tiltX:r.x,tiltY:r.y},'wedo');}
  async action(b,sleep){this.require();const ports=b.port===0?[1,2]:[b.port];switch(b.kind){case 'motor':for(const p of ports){if(this.kinds[p]!==1)throw Error('Moteur débranché.');await this.write([p,1,1,(Math.min(b.power,40)*(b.reverse?-1:1))&255]);}await sleep(b.seconds);for(const p of ports)await this.write([p,1,1,0]);break;case 'stopMotor':for(const p of ports)await this.write([p,1,1,0]);break;case 'light':{const c=[[60,0,0],[60,20,0],[0,60,0],[0,0,60],[40,0,40],[40,40,40],[0,0,0]][b.color];await this.write([6,4,3,...c]);break;}case 'tone':await this.write([5,2,4,...i16(Math.round(440*2**((b.note-69)/12))),...i16(Math.min(b.seconds,3)*1000)]);await sleep(b.seconds);break;default:throw Error('Bloc WeDo non pris en charge en réel.');}}
 }
-root.RobotHardware={EV3Link,MBotLink,MBotRadioLink,WeDoLink,Replies,ev3Frame,mbFrame,mbMotors,timed,Link,BLELink};if(typeof module!=='undefined')module.exports=root.RobotHardware;
+root.RobotHardware={EV3Link,EV3USBLink,MBotLink,MBotRadioLink,WeDoLink,Replies,ev3Frame,mbFrame,mbMotors,timed,Link,BLELink};if(typeof module!=='undefined')module.exports=root.RobotHardware;
 })(globalThis);
