@@ -51,3 +51,5 @@ button:not(.robot-card){min-height:44px;padding:7px 12px;font-size:14px;border-r
 @media(max-width:600px){.simulation-panel{grid-template-columns:1fr}.simulation-panel canvas{max-width:345px;justify-self:center}.simulation-panel{gap:8px}}
 
 #docs{max-width:none;margin-top:16px;padding:16px;border:1px solid #78959e;border-radius:16px}.doc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;padding-left:20px}.doc-list a{line-height:1.6}@media(max-width:760px){.doc-list{grid-template-columns:1fr}}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.cards{grid-template-columns:1fr}}
+#scenarios{max-width:none;margin-top:16px;padding:16px;border:1px solid #78959e;border-radius:16px}#scenarios .challenge-list{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}#scenarios article{display:flex;flex-direction:column;gap:8px}#scenarios article p{flex:1;margin:0}

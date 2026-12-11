@@ -5,4 +5,4 @@ https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/siwis/medium
 Corpus SIWIS : https://datashare.is.ed.ac.uk/handle/10283/2353 — CC BY 4.0.
 https://creativecommons.org/licenses/by/4.0/
 Textes adaptés pour la prononciation dans consignes.json. Synthèse : length-scale 1.05, sentence-silence 0.18.
-Les blocs Dire libres utilisent encore la voix système; les neuf consignes utilisent ces enregistrements Piper.
+Les blocs Dire libres utilisent encore la voix système; les vingt-quatre consignes utilisent ces enregistrements Piper.

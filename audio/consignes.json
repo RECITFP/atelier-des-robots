@@ -7,5 +7,20 @@
   "ev3-2": "À toi de toucher. Attends une pression sur le capteur tactile, puis allume le bouton en vert. Un indice : Capteurs , puis  Attendre bouton tactile appuyé, puis Écran , puis  Bouton lumineux vert. En simulation, touche Jouer choisis Capteurs : À la main, puis coche Capteur tactile appuyé dans Capteurs.",
   "mbot-0": "Deux yeux bleus. Allume les deux lumières en bleu. Un indice : Lumières , puis  les deux , puis  bleu. En simulation, lis les couleurs à côté du trajet.",
   "mbot-1": "En avant, puis au repos. Avance une seconde et arrête les moteurs. Un indice : Bouger , puis  Avancer à quarante pour cent pendant une seconde, puis Arrêter les moteurs.",
-  "mbot-2": "Je vois un obstacle. Attends un obstacle à moins de vingt centimètres, puis allume les lumières rouges. Un indice : Capteurs , puis  Attendre obstacle (seuil 20), puis Lumières rouges. En simulation, touche Jouer, touche Obstacle devant moi."
+  "mbot-2": "Je vois un obstacle. Attends un obstacle à moins de vingt centimètres, puis allume les lumières rouges. Un indice : Capteurs , puis  Attendre obstacle (seuil 20), puis Lumières rouges. En simulation, touche Jouer, touche Obstacle devant moi.",
+  "spike-0": "Un sourire. Affiche une image contente sur la matrice. Un indice : Matrice, puis Afficher l’image, puis choisis content.",
+  "spike-1": "Un aller-retour. Avance une seconde, puis recule une seconde. Un indice : Bouger, puis Avancer, puis Bouger, puis Reculer. Utilise 40 pour cent.",
+  "spike-2": "Appuie sur moi. Attends le capteur de force, puis allume le bouton en vert. Un indice : Capteurs, puis Attendre capteur de force appuyé, puis Matrice, puis Lumière du bouton verte. En simulation, ouvre Capteurs et coche Capteur de force appuyé.",
+  "nxt-0": "Un bip. Joue la note Do pendant une demi-seconde. Un indice : Sons, puis Note Do pendant 0,5 s.",
+  "nxt-1": "Le petit carré. Répète 4 fois : avance, puis tourne. Un indice : Actions, puis Répéter 4 fois, puis à l’intérieur : Avancer et Tourner.",
+  "nxt-2": "Touche et pars. Attends le capteur tactile, puis avance. Un indice : Capteurs, puis Attendre capteur tactile appuyé, puis Bouger, puis Avancer. En simulation, coche Capteur tactile appuyé dans Capteurs.",
+  "makey-0": "Un cœur. Montre un cœur à l’écran. Un indice : Écran, puis Montrer cœur.",
+  "makey-1": "La note banane. Attends la touche espace, puis joue une note. Un indice : Touches, puis Attendre : espace, puis Sons, puis Note. Branche une banane sur ESPACE, ou appuie sur la barre d’espace.",
+  "makey-2": "Haut et bas. Attends la flèche du haut, puis la flèche du bas, puis dis Bravo. Un indice : Touches, puis Attendre : flèche du haut, Attendre : flèche du bas, puis Sons, puis Dire Bravo !",
+  "sphero-0": "Une lumière bleue. Allume Sphero en bleu. Un indice : Lumière, puis Lumière bleue.",
+  "sphero-1": "Vers la droite. Roule vers 90 degrés pendant une seconde. Un indice : Rouler, puis Rouler vers 90 ° à 40 pour cent pendant 1 s.",
+  "sphero-2": "Le carré. Roule vers 0, 90, 180, puis 270 degrés. Un indice : Mets quatre blocs Rouler à la suite : 0, 90, 180 et 270 degrés.",
+  "ozobot-0": "Une lumière verte. Allume Ozobot en vert. Un indice : Lumière, puis Lumière verte.",
+  "ozobot-1": "Suis la ligne. Avance une seconde, puis suis la ligne pendant cinq secondes. Un indice : Bouger, puis Avancer, puis Bouger, puis Suivre la ligne pendant 5 s.",
+  "ozobot-2": "Trouve la ligne. Avance jusqu’à trouver la ligne noire, puis allume le rouge. Un indice : Actions, puis Répéter, à l’intérieur Si ligne sous le robot alors lumière rouge, puis Avancer."
 }
