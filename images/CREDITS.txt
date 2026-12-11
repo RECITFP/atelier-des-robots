@@ -17,10 +17,5 @@ mBot : adaptation de mbot.jpg, Wallounada, CC BY-SA 4.0.
 EV3 assemblé : Javier Leiva, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Lego_Mindstorms_EV3_Robot.jpg
 Les adaptations mBot et EV3 sont distribuées sous CC BY-SA 4.0 : https://creativecommons.org/licenses/by-sa/4.0/
 
-Nouveaux robots (photos détourées et redimensionnées) :
-- SPIKE Prime : « Ev3 And Spike Prime.jpg », FIRST LEGO League, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Ev3_And_Spike_Prime.jpg (moitié gauche)
-- NXT : « Lego MindStorms NXT - Alpha Rex.jpg », Marlon J. Manrique, CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Lego_MindStorms_NXT_-_Alpha_Rex.jpg
-- Makey Makey : « MakeyMakeyBoard.JPG », JuanToño, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:MakeyMakeyBoard.JPG
-- Ozobot : « Ozobot.jpeg », -stk, CC0 — https://commons.wikimedia.org/wiki/File:Ozobot.jpeg
-- Sphero : illustration originale (sphero.svg), créée pour l’atelier.
+Nouveaux robots (SPIKE Prime, NXT, Makey Makey, Sphero, Ozobot) : images détourées fournies par le RÉCIT FP (décembre 2026).
 Les noms LEGO, SPIKE, MINDSTORMS, Makey Makey, Sphero et Ozobot appartiennent à leurs propriétaires; l’atelier n’est pas affilié à ces marques.
